@@ -47,8 +47,8 @@ def _expand_wildcard(pattern: str, known_topics: Set[str]) -> List[str]:
         return sorted(known_topics)
     if not pattern.endswith(".*"):
         return [pattern] if pattern in known_topics else []
-    prefix = pattern[:-2]  # Strip ".*"
-    return sorted(t for t in known_topics if t.startswith(prefix + "."))
+    prefix = pattern[:-2] + "."  # Strip "*", keep the dot
+    return sorted(t for t in known_topics if t.startswith(prefix))
 
 
 def _generate_event_id() -> str:
